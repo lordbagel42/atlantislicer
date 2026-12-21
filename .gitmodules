@@ -1,0 +1,3 @@
+[submodule "orca-cloud"]
+	path = orca-cloud
+	url = https://github.com/lordbagel42/orca-cloud.git
