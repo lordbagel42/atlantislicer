@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "orca-cloud/apps/server/",
+      "runtime": "container"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "backend" } }]
+}
