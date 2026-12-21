@@ -17,7 +17,7 @@ The slicer, the library and the server live in the `orca-cloud` submodule. This 
 
 1. Clone with submodules: `git clone --recurse-submodules https://github.com/lordbagel42/atlantislicer`.
 2. In the Hack Club Vercel team, create a project from this repository. Leave the root directory at the repository root.
-3. Connect a Blob store to the project. This sets `BLOB_READ_WRITE_TOKEN`.
+3. Connect a **private** Blob store to the project. This sets `BLOB_READ_WRITE_TOKEN`. A public store does not work: every model upload then fails with 503.
 4. Connect a Global Config store to the project. This sets `EDGE_CONFIG`.
 5. Set these environment variables for Production:
 
@@ -36,12 +36,15 @@ The slicer, the library and the server live in the `orca-cloud` submodule. This 
 
 ## Manage keys
 
+The live project is `orca` in the Hack Club team. Its private Blob store is `orca-jobs`, and its Global Config store is `orca_keys`.
+
+
 Run the script from the submodule. Each key is printed once. Changes take effect within 10 s, without a redeploy.
 
 ```sh
 cd orca-cloud
 pnpm install
-export VERCEL_TOKEN=… EDGE_CONFIG_ID=ecfg_… VERCEL_TEAM_ID=team_…
+export VERCEL_TOKEN=… EDGE_CONFIG_ID=ecfg_q6crdwgdsudulztpxqufhqioihko VERCEL_TEAM_ID=team_gUyibHqOWrQfv3PDfEUpB45J
 pnpm keys create my-app
 pnpm keys list
 pnpm keys revoke my-app
