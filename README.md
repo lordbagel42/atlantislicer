@@ -28,8 +28,14 @@ The slicer, the library and the server live in the `orca-cloud` submodule. This 
    | `DATA_DIR` | `/tmp/data` |
    | `REQUIRE_KEY_EVERYWHERE` | `1` |
    | `DIRECT_API` | `0` |
+   | `DISPATCH_URL` | `https://orca.hackclub.dev` |
+   | `SLICE_WORKERS` | `2` |
+   | `MAX_PENDING` | `12` |
+   | `MAX_RETAINED` | `48` |
 
    Do not set `OPEN_WEB_API`.
+   `DISPATCH_URL` makes Vercel start more instances when many slices run at once.
+   Also set **Settings → Functions → Function CPU** to Performance (2 vCPU, 4 GB). OrcaSlicer uses the second CPU.
 6. Add the domain `orca.hackclub.dev` to the project.
 7. Deploy: `vercel deploy --prod`, or push to `main` when the Git integration is on.
 8. Check the deployment. `curl https://orca.hackclub.dev/healthz` must answer 200. `curl https://orca.hackclub.dev/v2/profiles/vendors` must answer 401.
